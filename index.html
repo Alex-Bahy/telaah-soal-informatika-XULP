@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Telaah & Perbaikan Soal (Mode Tab)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-bottom: 3px solid #2563eb; color: #2563eb; font-weight: 600; background-color: #eff6ff; }
+        .tab-inactive { color: #64748b; font-weight: 500; }
+        .tab-inactive:hover { color: #334155; background-color: #f8fafc; }
+        
+        /* Hide content by default */
+        .tab-content { display: none; }
+        /* Show active content */
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .tab-content { display: block !important; margin-bottom: 2rem; border-bottom: 2px dashed #ccc; }
+            .print-break { page-break-before: always; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-5xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden border border-gray-200">
+        
+        <!-- Header Dokumen -->
+        <header class="bg-slate-900 text-white p-6 md:p-8 border-b border-slate-700">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold">Laporan Telaah & Revisi Soal</h1>
+                    <p class="text-slate-400 mt-1">Mata Pelajaran: Informatika (Fase E) &bull; Kelas X</p>
+                </div>
+                <div class="no-print">
+                    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-2 shadow-lg">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                        Cetak Laporan
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="no-print bg-white border-b border-gray-200 sticky top-0 z-10">
+            <nav class="flex">
+                <button onclick="switchTab('analisis')" id="btn-analisis" class="tab-active w-1/2 py-4 text-center text-sm md:text-base transition-colors duration-200">
+                    1. Hasil Analisis Telaah
+                </button>
+                <button onclick="switchTab('perbaikan')" id="btn-perbaikan" class="tab-inactive w-1/2 py-4 text-center text-sm md:text-base transition-colors duration-200">
+                    2. Naskah Soal Perbaikan
+                </button>
+            </nav>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="p-6 md:p-8 bg-gray-50 min-h-[500px]">
+
+            <!-- TAB 1: HASIL ANALISIS -->
+            <div id="content-analisis" class="tab-content active">
+                <div class="border-l-4 border-slate-800 pl-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">BAGIAN 1: HASIL ANALISIS KUALITATIF</h2>
+                    <p class="text-sm text-slate-500">Rincian ketidaksesuaian berdasarkan instrumen telaah soal.</p>
+                </div>
+
+                <!-- Analisis PG -->
+                <div class="mb-8 bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <div class="flex items-center gap-3 mb-4 border-b pb-2">
+                        <span class="bg-red-100 text-red-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Kritikal</span>
+                        <h3 class="text-lg font-bold text-gray-800">Analisis Soal Pilihan Ganda (No. 1 & 2)</h3>
+                    </div>
+
+                    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-4">
+                        <div class="p-4 bg-red-50 rounded border border-red-100">
+                            <h4 class="font-bold text-red-800 text-sm mb-1">Indikator vs Soal</h4>
+                            <p class="text-xs text-gray-700">Indikator meminta <strong>Diagram Alir</strong>, tapi soal tentang <strong>Menu Word</strong>. Tidak sinkron.</p>
+                        </div>
+                        <div class="p-4 bg-orange-50 rounded border border-orange-100">
+                            <h4 class="font-bold text-orange-800 text-sm mb-1">Konstruksi Gambar</h4>
+                            <p class="text-xs text-gray-700">Gambar pada soal 1 & 2 kemungkinan sama. Perlu penunjuk panah spesifik (A/B/C) agar kunci jawaban valid.</p>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded border border-yellow-100">
+                            <h4 class="font-bold text-yellow-800 text-sm mb-1">Bahasa</h4>
+                            <p class="text-xs text-gray-700">Penulisan <em>"Dibawah ini"</em> salah. Harus dipisah <em>"Di bawah ini"</em>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analisis Essay -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                    <div class="flex items-center gap-3 mb-4 border-b pb-2">
+                        <span class="bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full uppercase">Review</span>
+                        <h3 class="text-lg font-bold text-gray-800">Analisis Soal Uraian (No. 5)</h3>
+                    </div>
+
+                    <table class="w-full text-sm text-left">
+                        <tbody class="divide-y divide-gray-100">
+                            <tr>
+                                <td class="py-3 font-medium text-slate-700 w-1/4">Batasan Jawaban</td>
+                                <td class="py-3 text-slate-600">Frasa <em>"pada Data (D) atau (E)"</em> terlalu teknis lab. Sebaiknya ganti <em>"Media Penyimpanan Lokal"</em>.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 font-medium text-slate-700">Ejaan (PUEBI)</td>
+                                <td class="py-3 text-red-600">
+                                    Typo ditemukan: "langka-langka" (langkah-langkah), "microsoft word" (huruf kecil).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TAB 2: NASKAH PERBAIKAN -->
+            <div id="content-perbaikan" class="tab-content print-break">
+                <div class="border-l-4 border-blue-600 pl-4 mb-6">
+                    <h2 class="text-xl font-bold text-slate-800">BAGIAN 2: NASKAH SOAL PERBAIKAN</h2>
+                    <p class="text-sm text-slate-500">Draft soal final yang telah direvisi total.</p>
+                </div>
+
+                <!-- Revisi PG -->
+                <div class="space-y-6">
+                    <!-- SOAL 1 -->
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 relative">
+                        <div class="absolute top-0 right-0 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">PG - No. 1</div>
+                        
+                        <div class="mb-4 bg-blue-50 p-3 rounded border border-blue-100">
+                            <h4 class="text-xs font-bold text-blue-800 uppercase mb-1">Indikator Baru:</h4>
+                            <p class="text-sm text-blue-900">Peserta didik mampu mengidentifikasi komponen antarmuka (User Interface) pada perangkat lunak pengolah kata.</p>
+                        </div>
+
+                        <div class="text-slate-800 text-sm">
+                            <p class="font-bold mb-2">Soal:</p>
+                            <p class="mb-2">Perhatikan gambar tampilan Microsoft Word di bawah ini!</p>
+                            <div class="w-full h-24 bg-gray-100 rounded flex items-center justify-center text-gray-400 mb-4 border border-dashed border-gray-300 text-xs italic">
+                                [Gambar dengan panah menunjuk Quick Access Toolbar]
+                            </div>
+                            <p class="mb-3">Berdasarkan gambar, bilah alat yang ditunjukkan tanda panah untuk perintah cepat (Save, Undo) disebut ....</p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 list-none pl-0">
+                                <li class="p-2 border rounded text-gray-500">A. Ribbon</li>
+                                <li class="p-2 border rounded text-gray-500">B. Task Pane</li>
+                                <li class="p-2 border rounded text-gray-500">C. Status Bar</li>
+                                <li class="p-2 border rounded bg-green-50 border-green-500 text-green-800 font-bold">D. Quick Access Toolbar (Kunci)</li>
+                                <li class="p-2 border rounded text-gray-500">E. Scroll Bar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SOAL 2 -->
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 relative">
+                        <div class="absolute top-0 right-0 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">PG - No. 2</div>
+                        
+                        <div class="mb-4 bg-blue-50 p-3 rounded border border-blue-100">
+                            <h4 class="text-xs font-bold text-blue-800 uppercase mb-1">Indikator Baru:</h4>
+                            <p class="text-sm text-blue-900">Peserta didik mampu menjelaskan fungsi bagian-bagian menu utama pada perangkat lunak pengolah kata.</p>
+                        </div>
+
+                        <div class="text-slate-800 text-sm">
+                            <p class="font-bold mb-2">Soal:</p>
+                            <p class="mb-3">Kumpulan menu yang berisi berbagai perintah dan dikelompokkan berdasarkan fungsinya (seperti Home, Insert, Layout) disebut ....</p>
+                            <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 list-none pl-0">
+                                <li class="p-2 border rounded bg-green-50 border-green-500 text-green-800 font-bold">A. Ribbon (Kunci)</li>
+                                <li class="p-2 border rounded text-gray-500">B. Task Pane</li>
+                                <li class="p-2 border rounded text-gray-500">C. Status Bar</li>
+                                <li class="p-2 border rounded text-gray-500">D. Quick Access Toolbar</li>
+                                <li class="p-2 border rounded text-gray-500">E. Scroll Bar</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- SOAL ESSAY -->
+                    <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-6 relative border-l-4 border-l-purple-500">
+                        <div class="absolute top-0 right-0 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">ESSAY - No. 5</div>
+                        
+                        <div class="mb-4">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Redaksi Soal (Revisi):</h4>
+                            <div class="p-3 bg-gray-50 border rounded text-slate-800 font-medium text-base">
+                                "Jelaskan langkah-langkah prosedural untuk menyimpan dokumen baru ke dalam media penyimpanan lokal (Harddisk/Flashdisk) pada aplikasi Microsoft Word!"
+                            </div>
+                        </div>
+
+                        <div>
+                            <h4 class="text-xs font-bold text-gray-500 uppercase mb-2">Kunci Jawaban:</h4>
+                            <div class="bg-green-50 p-3 rounded border border-green-200 text-sm text-slate-700">
+                                <ol class="list-decimal list-inside space-y-1">
+                                    <li>Klik tab <strong>File</strong> > <strong>Save As</strong>.</li>
+                                    <li>Klik <strong>Browse</strong>.</li>
+                                    <li>Pilih lokasi penyimpanan (Drive D / Flashdisk).</li>
+                                    <li>Isi kolom <strong>File name</strong>.</li>
+                                    <li>Klik <strong>Save</strong>.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <footer class="bg-slate-900 text-slate-400 py-4 text-center text-xs">
+            <p>&copy; 2024 Sistem Telaah Soal Digital</p>
+        </footer>
+    </div>
+
+    <!-- Script Tabulasi -->
+    <script>
+        function switchTab(tabName) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => {
+                el.classList.remove('active');
+            });
+            // Reset tab styles
+            document.querySelectorAll('nav button').forEach(el => {
+                el.classList.remove('tab-active');
+                el.classList.add('tab-inactive');
+            });
+
+            // Show selected content
+            document.getElementById('content-' + tabName).classList.add('active');
+            
+            // Highlight selected tab button
+            const activeBtn = document.getElementById('btn-' + tabName);
+            activeBtn.classList.remove('tab-inactive');
+            activeBtn.classList.add('tab-active');
+        }
+    </script>
+</body>
+</html>
